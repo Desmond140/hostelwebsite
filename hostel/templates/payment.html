@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="container" style="max-width: 500px; margin-top: 50px; text-align: center;">
+    <div class="card" style="padding: 30px; border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.1);">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/1/15/M-PESA_LOGO-01.svg" width="150" alt="M-Pesa">
+        <h3 style="margin-top: 20px;">Complete Your Payment</h3>
+        <p>Paying for Room: <strong>{{ booking.room.room_number }}</strong></p>
+        <p>Total Amount: <strong>KES {{ booking.room.price }}</strong></p>
+        
+        <form method="POST">
+            {% csrf_token %}
+            <div style="margin-bottom: 20px;">
+                <label>Enter M-Pesa Phone Number</label>
+                <input type="text" name="phone_number" placeholder="2547XXXXXXXX" required 
+                       style="width: 100%; padding: 12px; border-radius: 8px; border: 1px solid #ddd;">
+            </div>
+            <button type="submit" style="background: #4ead4e; color: white; border: none; padding: 15px 30px; border-radius: 8px; width: 100%; font-weight: bold; cursor: pointer;">
+                PAY VIA M-PESA
+            </button>
+        </form>
+        <p style="font-size: 0.8rem; color: #888; margin-top: 15px;">A push request will be sent to your phone.</p>
+    </div>
+</div>
+{% endblock %}
+

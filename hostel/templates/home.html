@@ -1,0 +1,89 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="hero">
+    <div class="hero-overlay">
+        <h1>Experience Premium Living</h1>
+        <p>Luxury pods designed for the modern student. Comfort, community, and style.</p>
+        <div class="hero-btns">
+            <a href="{% url 'book_a_bed' %}" class="btn-primary">Book Your Stay</a>
+            <a href="#features" class="btn-secondary">Explore More</a>
+        </div>
+    </div>
+</section>
+
+<!-- Features Section -->
+<section id="features" class="features-grid">
+    <div class="feature-item">
+        <i class="fas fa-wifi"></i>
+        <h3>High-Speed Fiber</h3>
+        <p>Uninterrupted internet for your studies and entertainment.</p>
+    </div>
+    <div class="feature-item">
+        <i class="fas fa-shield-alt"></i>
+        <h3>24/7 Security</h3>
+        <p>Biometric access and CCTV monitoring for your peace of mind.</p>
+    </div>
+    <div class="feature-item">
+        <i class="fas fa-bolt"></i>
+        <h3>No Blackouts</h3>
+        <p>Full backup generator to keep the lights on always.</p>
+    </div>
+</section>
+
+<!-- Featured Rooms -->
+<section class="room-preview">
+    <h2 style="text-align:center; margin-bottom: 40px;">Our Featured Pods</h2>
+    <div class="rooms-container">
+        {% for room in featured_rooms %}
+        <div class="room-card">
+            <div class="room-img" style="background-image: url('https://images.unsplash.com/photo-1555854817-5b2260d50cbf?auto=format&fit=crop&q=80&w=500');"></div>
+            <div class="room-info">
+                <h4>Room {{ room.room_number }}</h4>
+                <p>Starting at KES {{ room.price }}</p>
+                <a href="{% url 'book_a_bed' %}" class="btn-link">View Details →</a>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</section>
+
+<style>
+    /* Hero Styles */
+    .hero {
+        height: 80vh;
+        background: url('https://images.unsplash.com/photo-1595526114035-0d45ed16cfbf?auto=format&fit=crop&q=80&w=1600') center/cover no-repeat;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        text-align: center;
+    }
+    .hero-overlay {
+        background: rgba(0,0,0,0.5);
+        padding: 50px;
+        border-radius: 20px;
+        backdrop-filter: blur(5px);
+    }
+    .hero h1 { font-size: 3.5rem; margin-bottom: 20px; }
+    .hero p { font-size: 1.2rem; margin-bottom: 30px; opacity: 0.9; }
+
+    /* Buttons */
+    .btn-primary { background: #4ead4e; color: white; padding: 15px 30px; border-radius: 50px; text-decoration: none; font-weight: bold; margin: 10px; display: inline-block; transition: 0.3s; }
+    .btn-secondary { background: white; color: #333; padding: 15px 30px; border-radius: 50px; text-decoration: none; font-weight: bold; margin: 10px; display: inline-block; transition: 0.3s; }
+    .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 10px 20px rgba(0,0,0,0.2); }
+
+    /* Grid Layout */
+    .features-grid { display: flex; justify-content: space-around; padding: 80px 10%; background: #f9f9f9; text-align: center; }
+    .feature-item { flex: 1; padding: 20px; }
+    .feature-item i { font-size: 2rem; color: #4ead4e; margin-bottom: 15px; }
+
+    /* Room Cards */
+    .rooms-container { display: flex; gap: 20px; justify-content: center; padding: 20px 10%; }
+    .room-card { width: 300px; background: white; border-radius: 15px; overflow: hidden; box-shadow: 0 5px 15px rgba(0,0,0,0.1); }
+    .room-img { height: 200px; background-size: cover; background-position: center; }
+    .room-info { padding: 20px; }
+    .btn-link { color: #4ead4e; text-decoration: none; font-weight: bold; }
+</style>
+{% endblock %}

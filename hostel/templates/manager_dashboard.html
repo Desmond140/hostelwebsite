@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="container" style="padding: 40px;">
+    <h2>Lux Pod Manager Dashboard</h2>
+    <hr>
+
+    <h3>Pending Requests</h3>
+    {% if pending %}
+    <table class="lux-table">
+        <thead>
+            <tr>
+                <th>Student</th>
+                <th>Room</th>
+                <th>Admission No.</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for b in pending %}
+            <tr>
+                <td>{{ b.student.first_name }} {{ b.student.last_name }}</td>
+                <td>{{ b.room.room_number }}</td>
+                <td>{{ b.student.admission_number }}</td>
+                <td>
+                    <a href="{% url 'update_status' b.id 'approved' %}" class="btn-approve">Approve</a>
+                    <a href="{% url 'update_status' b.id 'rejected' %}" class="btn-reject">Reject</a>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+    <p>No pending requests at the moment.</p>
+    {% endif %}
+</div>
+
+<style>
+    .btn-approve { background: #28a745; color: white; padding: 5px 15px; border-radius: 5px; text-decoration: none; margin-right: 5px;}
+    .btn-reject { background: #dc3545; color: white; padding: 5px 15px; border-radius: 5px; text-decoration: none;}
+    .lux-table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+    .lux-table th, .lux-table td { border: 1px solid #eee; padding: 12px; text-align: left; }
+</style>
+{% endblock %}

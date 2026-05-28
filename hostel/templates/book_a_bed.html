@@ -1,0 +1,68 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<div class="booking-container" style="max-width: 800px; margin: 60px auto; padding: 0 20px;">
+    <div class="booking-card" style="background: white; padding: 40px; border-radius: 20px; box-shadow: 0 15px 35px rgba(0,0,0,0.1); border: 1px solid #eee;">
+        <h2 style="font-size: 2rem; color: #1a1a1a; margin-bottom: 10px;">Reserve Your Pod</h2>
+        <p style="color: #666; margin-bottom: 30px;">Select your preferred room and duration. Our team will review your request shortly.</p>
+        
+        <form method="POST" id="bookingForm">
+            {% csrf_token %}
+            
+            <div style="margin-bottom: 25px;">
+                <label style="display: block; font-weight: bold; margin-bottom: 8px;">Select Room</label>
+                {{ form.room }}
+            </div>
+
+            <div style="margin-bottom: 25px;">
+                <label style="display: block; font-weight: bold; margin-bottom: 8px;">Duration of Stay</label>
+                {{ form.duration_months }}
+            </div>
+
+            <div id="priceDisplay" style="background: #f0fdf4; border: 1px solid #bbf7d0; padding: 20px; border-radius: 12px; margin-bottom: 30px; display: flex; justify-content: space-between; align-items: center;">
+                <div>
+                    <span style="display: block; font-size: 0.9rem; color: #166534;">Total Estimated Cost</span>
+                    <strong style="font-size: 1.4rem; color: #14532d;">KES <span id="displayTotal">0</span></strong>
+                </div>
+                <div style="text-align: right; color: #166534; font-size: 0.85rem;">
+                    *Includes high-speed Wi-Fi & Utilities
+                </div>
+            </div>
+
+            <button type="submit" style="width: 100%; background: #1a1a1a; color: white; padding: 18px; border: none; border-radius: 10px; font-size: 1.1rem; font-weight: bold; cursor: pointer; transition: 0.3s;">
+                Confirm Reservation Request
+            </button>
+        </form>
+    </div>
+</div>
+
+<style>
+    /* Styling the Django form widgets */
+    select {
+        width: 100%;
+        padding: 14px;
+        border: 1px solid #ddd;
+        border-radius: 10px;
+        font-size: 1rem;
+        appearance: none;
+        background-color: #f9f9f9;
+    }
+</style>
+
+<script>
+    const roomSelect = document.querySelector('select[name="room"]');
+    const durationSelect = document.querySelector('select[name="duration_months"]');
+    const displayTotal = document.getElementById('displayTotal');
+
+    function calculate() {
+        const months = parseInt(durationSelect.value) || 1;
+        // You can update this rate to match your Room model price later
+        const rate = 15000; 
+        displayTotal.innerText = (months * rate).toLocaleString();
+    }
+
+    durationSelect.addEventListener('change', calculate);
+    window.onload = calculate;
+</script>
+
+{% endblock %}

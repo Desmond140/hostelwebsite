@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="contact-wrapper" style="display: flex; gap: 50px; padding: 80px 10%; background: #fff;">
+    <!-- Contact Info -->
+    <div style="flex: 1;">
+        <h1 style="font-size: 2.5rem; color: #1a1a1a;">Get in Touch</h1>
+        <p style="color: #666; margin-bottom: 30px;">Have questions about our pods? Our concierge team is here to help you 24/7.</p>
+        
+        <div style="margin-bottom: 20px;">
+            <h4 style="margin-bottom: 5px;">📍 Location</h4>
+            <p style="color: #666;">Luxury Pods Ave, Westlands, Nairobi</p>
+        </div>
+        <div>
+            <h4 style="margin-bottom: 5px;">📞 Phone</h4>
+            <p style="color: #666;">+254 700 000 000</p>
+        </div>
+    </div>
+
+    <!-- Contact Form -->
+    <div style="flex: 1.5; background: #f9f9f9; padding: 40px; border-radius: 20px;">
+        <form method="POST">
+            {% csrf_token %}
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 20px;">
+                <input type="text" name="full_name" placeholder="Full Name" required style="padding: 12px; border: 1px solid #ddd; border-radius: 8px;">
+                <input type="email" name="email" placeholder="Email Address" required style="padding: 12px; border: 1px solid #ddd; border-radius: 8px;">
+            </div>
+            <input type="text" name="subject" placeholder="Subject" required style="width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 8px; margin-bottom: 20px;">
+            <textarea name="message" placeholder="How can we help?" rows="5" required style="width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 8px; margin-bottom: 20px;"></textarea>
+            <button type="submit" style="background: #1a1a1a; color: white; padding: 15px 40px; border: none; border-radius: 8px; cursor: pointer; font-weight: bold;">Send Message</button>
+        </form>
+    </div>
+</div>
+{% endblock %}

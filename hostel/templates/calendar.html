@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="container" style="padding: 50px;">
+    <h2 style="text-align: center; margin-bottom: 30px;">Room Occupancy Overview</h2>
+    
+    <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 20px;">
+        {% for room in rooms %}
+            <div style="padding: 20px; border-radius: 12px; text-align: center; 
+                        background: {% if room.is_available %}#dcfce7{% else %}#fee2e2{% endif %};
+                        border: 2px solid {% if room.is_available %}#22c55e{% else %}#ef4444{% endif %};">
+                <h4 style="margin: 0;">Room {{ room.room_number }}</h4>
+                <p style="font-size: 0.8rem; font-weight: bold; color: {% if room.is_available %}#166534{% else %}#991b1b{% endif %};">
+                    {% if room.is_available %}AVAILABLE{% else %}OCCUPIED{% endif %}
+                </p>
+            </div>
+        {% endfor %}
+    </div>
+
+    <div style="margin-top: 40px; display: flex; gap: 20px; justify-content: center;">
+        <span><span style="display:inline-block; width:15px; height:15px; background:#dcfce7; border:1px solid #22c55e;"></span> Available</span>
+        <span><span style="display:inline-block; width:15px; height:15px; background:#fee2e2; border:1px solid #ef4444;"></span> Booked</span>
+    </div>
+</div>
+{% endblock %}
+
